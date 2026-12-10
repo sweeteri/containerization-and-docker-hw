@@ -79,3 +79,37 @@ docker compose down
 ```
 
 Данные базы останутся в volume `database-data`. Удалять их следует только командой `docker compose down -v`.
+
+## Примеры выполненных команд
+    docker compose up --build -d
+
+![alt text](image.png)
+
+    docker compose ps
+
+![alt text](image-1.png)
+
+    Invoke-RestMethod -Uri "http://localhost:8000/notes"
+
+![alt text](image-2.png)
+
+    $body = @{ text = "Persistence check after restart" } | ConvertTo-Json
+    Invoke-RestMethod -Uri "http://localhost:8000/notes" -Method Post -ContentType "application/json" -Body $body
+
+![alt text](image-3.png)
+
+    Invoke-RestMethod -Uri "http://localhost:8000/notes"
+
+![alt text](image-4.png)
+
+    docker compose down
+
+![alt text](image-5.png)
+
+    docker compose up -d
+
+![alt text](image-6.png)
+
+    Invoke-RestMethod -Uri "http://localhost:8000/notes"
+
+![alt text](image-7.png)
