@@ -67,8 +67,8 @@ docker push "${env:DOCKERHUB_USER}/containerization-demo-api:1.0"
 
 Ссылки на образы после публикации:
 
-- `https://hub.docker.com/r/<your-username>/containerization-demo-db`
-- `https://hub.docker.com/r/<your-username>/containerization-demo-api`
+- [Образ PostgreSQL в Docker Hub](https://hub.docker.com/r/kate837/containerization-demo-db)
+- [Образ API в Docker Hub](https://hub.docker.com/r/kate837/containerization-demo-api)
 
 Для запуска опубликованных образов замените `build` в `compose.yaml` на `image` с соответствующим именем и тегом. Docker Hub не доступен из этого подготовительного проекта до входа в аккаунт и публикации образов.
 
