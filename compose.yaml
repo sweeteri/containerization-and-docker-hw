@@ -1,0 +1,31 @@
+services:
+  database:
+    build:
+      context: ./database
+    environment:
+      POSTGRES_DB: demo
+      POSTGRES_USER: demo
+      POSTGRES_PASSWORD: demo-password
+    volumes:
+      - database-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U demo -d demo"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  entrypoint:
+    build:
+      context: ./entrypoint
+    environment:
+      DATABASE_URL: postgresql://demo:demo-password@database:5432/demo
+    ports:
+      - "8000:8000"
+    depends_on:
+      database:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  database-data:
